@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f8f2">
+  <meta name="description" content="Explore Nigerian Dwarf goat pairings, compare likely kid coat patterns and save favorites from your herd.">
+  <title>Goat of Many Colors</title>
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <button class="brand" data-page="pair"><img src="assets/mark.svg" alt="">Goat of Many Colors</button>
+    <nav aria-label="Main">
+      <button data-page="pair" data-icon="pair">Pairings</button>
+      <button data-page="herd" data-icon="herd">My herd</button>
+      <button data-page="saved" data-icon="save">Saved</button>
+    </nav>
+    <button class="primary" data-action="add" data-icon="plus">Add goat</button>
+  </div></header>
+  <main class="wrap">
+    <p id="storage" role="alert" hidden>Browser storage unavailable. Changes will only last until you reload.</p>
+    <section id="pair">
+      <div class="heading"><h1>Pairing explorer</h1><div class="actions">
+        <button class="outline" data-action="shuffle" data-icon="shuffle" aria-label="Shuffle pairing" title="Shuffle pairing"><span>Shuffle</span></button>
+        <button class="outline" data-action="save" data-icon="save" aria-label="Save pairing" title="Save pairing"><span>Save pairing</span></button>
+      </div></div>
+      <div class="parents"></div>
+      <p id="warning" hidden>One selected goat appears to be the other’s parent. Check the pedigree.</p>
+      <div class="toolbar"><h2>Predicted coats <button aria-label="About the prediction model" data-action="model" data-icon="info"></button></h2>
+        <div class="segments" role="group" aria-label="Prediction view">
+          <button data-view="map" data-icon="map">Map</button><button data-view="list" data-icon="list">List</button>
+        </div>
+      </div>
+      <div id="results"></div>
+      <p class="notice">Estimates depend on assumed alleles. Kid images are AI-generated examples. <button class="link" data-action="model">Model details</button></p>
+    </section>
+    <section id="herd" hidden>
+      <div class="heading"><div><h1>My herd</h1><p class="herd-source">Includes 14 Nigerian Dwarfs from <a href="https://alittlehillfarm.com/" target="_blank" rel="noopener noreferrer">A Little Hill Farm</a>.</p></div></div>
+      <div class="filters"><input type="search" aria-label="Search herd" placeholder="Name, coat or ADGA number"><select aria-label="Filter herd"><option value="">All goats</option><option value="buck">Bucks</option><option value="doe">Does</option></select></div>
+      <div class="roster"></div>
+    </section>
+    <section id="saved" hidden><div class="heading"><h1>Saved pairings</h1></div><div id="favorites"></div></section>
+    <noscript>Enable JavaScript to explore pairings.</noscript>
+  </main>
+  <div id="tip" role="tooltip" hidden></div>
+  <div id="status" role="status"></div>
+  <dialog aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
